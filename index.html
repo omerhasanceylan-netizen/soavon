@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOɐʌoN.im — elgooG Style Mirror</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:#0b0d13;color:#f1f5f9;display:flex;flex-direction:column;align-items:center;padding:28px 16px;transition:.5s}
+.mirror-all{transform:scaleX(-1)}
+.logo{font-size:2.6rem;font-weight:900;background:linear-gradient(90deg,#38bdf8,#a855f7,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;user-select:none}
+.search{width:100%;max-width:420px;margin:16px 0 22px;padding:12px 18px;border-radius:99px;border:1px solid #334155;background:#151923;color:#fff;font-size:.95rem;outline:none}
+.grid{display:grid;gap:10px;width:100%;max-width:440px}
+.card{background:#151923;border:1px solid #262d3d;border-radius:14px;padding:13px 16px;cursor:pointer}
+.top{display:flex;justify-content:space-between;font-weight:700}
+.tag{font-size:.72rem;background:#1e293b;color:#38bdf8;padding:3px 9px;border-radius:99px}
+.desc{font-size:.82rem;color:#94a3b8;margin-top:5px}
+.btns{display:flex;gap:8px;margin-bottom:18px}
+button{background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:7px 14px;border-radius:99px;font-size:.8rem;cursor:pointer}
+</style>
+</head>
+<body id="b" class="mirror-all">
+<div class="logo" onclick="b.classList.toggle('mirror-all')">SOɐʌoN.im</div>
+<div class="btns">
+<button onclick="b.classList.toggle('mirror-all')">Ayna Modunu Çevir</button>
+<button onclick="document.querySelectorAll('.card').forEach(c=>c.style.transform=`rotate(${Math.random()*12-6}deg)`)">Yerçekimi (Gravity)</button>
+</div>
+<input class="search" id="q" placeholder="NovaOS sürümü ara (Burger, Curry, 2.0...)" oninput="draw(this.value)">
+<div class="grid" id="list"></div>
+<script>
+const d=[
+["0.0 Origin","2 Ağu 2016","İlk çekirdek prototipi"],
+["0.9 Vega","1 Nis 2018","1 Nisan yıldız özel sürümü"],
+["1.0 Burger","17 Mar 2019","Flappy Navo • Burger Land"],
+["1.1 Curry","1 Şub 2020","Egger McEggFace & Cat #124"],
+["1.2 Dumpling","7 Ara 2021","Zombie art by Jack Larson"],
+["1.5 Empanada","27 Şub 2022","1.3 & 1.4 atlandı!"],
+["1.6 Potato Fries","Eki 2022","McDonald's Fast Food Case"],
+["2.0 Spaghetti","Yakında","Navo & Makarna Ahtapotu"],
+["3D Oreo Damga","TLP000024","45mm PETG • SOɐʌoN Mühür"]
+];
+function draw(f=""){
+const g=document.getElementById("list");g.innerHTML="";
+d.filter(x=>(x[0]+x[2]).toLowerCase().includes(f.toLowerCase())).forEach(x=>{
+g.innerHTML+=`<div class="card"><div class="top"><span>NovaOS ${x[0]}</span><span class="tag">${x[1]}</span></div><div class="desc">${x[2]}</div></div>`;
+});
+}
+draw();
+</script>
+</body>
+</html>
